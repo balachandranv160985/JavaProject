@@ -77,9 +77,9 @@ public class RuntimeExcel {
             workbook.write(fos);
 
             System.out.println("activityName:: "+activityName);
-            System.out.println("time:: "+activityName);
-            System.out.println("ssn:: "+activityName);
-            System.out.println("count:: "+activityName);
+            System.out.println("time:: "+time);
+            System.out.println("ssn:: "+ssn);
+            System.out.println("count:: "+count);
 
             System.out.println(
                 "\nExcel file StudentData.xlsx created successfully!");
