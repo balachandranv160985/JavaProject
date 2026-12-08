@@ -10,7 +10,12 @@ public class RuntimeExcel {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        //Scanner sc = new Scanner(System.in);
+        String activity = args[0];
+        String time = args[1];
+        String ssn= args[2];
+        String count = args[3];
+        
 
         Workbook workbook = new XSSFWorkbook();
         Sheet sheet = workbook.createSheet("HE Activity Details");
@@ -22,14 +27,14 @@ public class RuntimeExcel {
         header.createCell(2).setCellValue("SSN");
         header.createCell(3).setCellValue("TOTAL");
 
-        System.out.print("Enter Total Number of Rows in Excel: ");
-        int count = sc.nextInt();
-        sc.nextLine();
+        //System.out.print("Enter Total Number of Rows in Excel: ");
+        //int count = sc.nextInt();
+        //sc.nextLine();
 
         // Get runtime input
-        for (int i = 1; i <= count; i++) {
+        //for (int i = 1; i <= count; i++) {
 
-            System.out.println("\nEnter Student " + i + " Details");
+           /* System.out.println("\nEnter Student " + i + " Details");
 
             System.out.print("Enter the Activity Name: ");
             int activityName = sc.nextInt();
@@ -43,16 +48,16 @@ public class RuntimeExcel {
             sc.nextLine();
 
             System.out.print("Enter Total: ");
-            String total = sc.nextLine();
+            String total = sc.nextLine();*/
 
             // Write data into Excel
-            Row row = sheet.createRow(i);
+            Row row = sheet.createRow(1);
 
             row.createCell(0).setCellValue(activityName);
             row.createCell(1).setCellValue(time);
             row.createCell(2).setCellValue(ssn);
             row.createCell(3).setCellValue(total);
-        }
+       // }
 
         // Auto-size columns
         for (int i = 0; i < 4; i++) {
