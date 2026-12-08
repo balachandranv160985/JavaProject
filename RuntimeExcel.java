@@ -64,14 +64,20 @@ public class RuntimeExcel {
             sheet.autoSizeColumn(i);
         }
 
+        String outputPath = System.getenv("WORKSPACE")
+        + "\\StudentData.xlsx";
+
+`/*FileOutputStream fos =
+    new FileOutputStream(outputPath);*/
+
         // Save Excel file
         try (FileOutputStream fos =
-                     new FileOutputStream("StudentData.xlsx")) {
+                     new FileOutputStream(outputPath)) {
 
             workbook.write(fos);
 
             System.out.println(
-                "\nExcel file created successfully!");
+                "\nExcel file StudentData.xlsx created successfully!");
 
         } catch (IOException e) {
             e.printStackTrace();
