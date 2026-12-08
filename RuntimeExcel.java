@@ -11,7 +11,7 @@ public class RuntimeExcel {
     public static void main(String[] args) {
 
         //Scanner sc = new Scanner(System.in);
-        String activity = args[0];
+        String activityName = args[0];
         String time = args[1];
         String ssn= args[2];
         String count = args[3];
@@ -56,7 +56,7 @@ public class RuntimeExcel {
             row.createCell(0).setCellValue(activityName);
             row.createCell(1).setCellValue(time);
             row.createCell(2).setCellValue(ssn);
-            row.createCell(3).setCellValue(total);
+            row.createCell(3).setCellValue(count);
        // }
 
         // Auto-size columns
@@ -82,7 +82,7 @@ public class RuntimeExcel {
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            sc.close();
+            //sc.close();
         }
     }
 }
