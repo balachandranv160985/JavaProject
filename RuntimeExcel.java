@@ -1,0 +1,83 @@
+
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class RuntimeExcel {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Workbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("HE Activity Details");
+
+        // Create header row
+        Row header = sheet.createRow(0);
+        header.createCell(0).setCellValue("ACTIVITY");
+        header.createCell(1).setCellValue("TIME");
+        header.createCell(2).setCellValue("SSN");
+        header.createCell(3).setCellValue("TOTAL");
+
+        System.out.print("Enter Total Number of Rows in Excel: ");
+        int count = sc.nextInt();
+        sc.nextLine();
+
+        // Get runtime input
+        for (int i = 1; i <= count; i++) {
+
+            System.out.println("\nEnter Student " + i + " Details");
+
+            System.out.print("Enter the Activity Name: ");
+            int activityName = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter Time: ");
+            String time = sc.nextLine();
+
+            System.out.print("Enter SSN: ");
+            int ssn = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter Total: ");
+            String total = sc.nextLine();
+
+            // Write data into Excel
+            Row row = sheet.createRow(i);
+
+            row.createCell(0).setCellValue(activityName);
+            row.createCell(1).setCellValue(time);
+            row.createCell(2).setCellValue(ssn);
+            row.createCell(3).setCellValue(total);
+        }
+
+        // Auto-size columns
+        for (int i = 0; i < 4; i++) {
+            sheet.autoSizeColumn(i);
+        }
+
+        // Save Excel file
+        try (FileOutputStream fos =
+                     new FileOutputStream("StudentData.xlsx")) {
+
+            workbook.write(fos);
+
+            System.out.println(
+                "\nExcel file created successfully!");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+        } finally {
+            try {
+                workbook.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            sc.close();
+        }
+    }
+}
